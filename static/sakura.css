@@ -554,7 +554,9 @@ footer {
     margin-bottom: 12px;
 }
 
-/* 社史图片：拍立得/相框风格 */
+/* ============================================================
+   社史图片：拍立得/相框风格
+   ============================================================ */
 .history-img {
     max-width: 100%;
     height: auto;
@@ -562,16 +564,38 @@ footer {
     border: 4px solid #fff;
     outline: 1px solid var(--border-color);
     box-shadow: 2px 2px 8px rgba(0,0,0,0.08);
-    margin-top: 16px;
+    margin: 16px auto; /* 关键修改：让普通图片自动居中 */
 }
 
+/* 多图自适应网格 */
 .history-img-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* 屏幕够宽自动排两列或三列 */
     gap: 16px;
     margin-top: 16px;
+    align-items: start; /* 顶端对齐，防止高矮不一的图片被强行拉伸 */
 }
-.history-img-grid .history-img { margin-top: 0; }
+
+.history-img-grid .history-img { 
+    margin: 0; 
+    width: 100%; /* 强制撑满单元格宽度 */
+}
+
+/* 解决单图占据一半的尴尬：当网格内只有一张图时，让它跨列居中 */
+.history-img-grid > .history-img:only-child,
+.history-img-grid > figure:only-child {
+    grid-column: 1 / -1;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* 解决奇数张图（比如3张图排两列）最后一个孤零零在左边的尴尬，让它居中 */
+.history-img-grid > .history-img:last-child:nth-child(odd),
+.history-img-grid > figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 500px;
+    margin: 0 auto;
+}
 
 .history-figure { margin: 18px 0 0; text-align: center; }
 .history-figure figcaption {
@@ -580,7 +604,9 @@ footer {
     margin-top: 8px;
 }
 
-/* 游园会图集 */
+/* ============================================================
+   游园会图集（正方形裁切，保持整齐）
+   ============================================================ */
 .history-fair-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
