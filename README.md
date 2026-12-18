@@ -11,7 +11,7 @@
 
 本项目是 **深圳科学高中樱花社** 的官方网站，旨在为社团成员与校内外 ACGN 爱好者提供信息展示与互动平台。网站包含社团简介、社史时间线、趣味小测试、相关链接与加入方式等模块。
 
-樱花社成立于 2013 年，是科高历史最悠久的 ACGN 社团之一。我们秉持「不攀比实力、不拘泥于出身、不在意入坑时间」的初心，欢迎所有热爱二次元文化的同学加入。
+樱花社成立于 2013 年，是科高历史最悠久的 ACGN 社团之一，欢迎所有热爱二次元文化的同学加入。
 
 ---
 
@@ -19,16 +19,16 @@
 
 | 模块 | 说明 |
 |------|------|
-| **主页** | 社团 badge、社徽展示、S.O.S. 团致敬文案、像素风快捷入口 |
-| **社史** | 时间线形式记录，配有历史图片；历届干部与指导老师数据通过 JSON 动态渲染；提供 Word/PDF 原稿下载 |
-| **小测试** | 分为 **简单** 、 **困难** 双题库，普通模式（抽 15 题、可回退）与无尽模式（全题库乱序、累计错 10 题结束） |
-| **排行榜** | 按「分数降序 → 用时升序」排名，每人每模式仅保留最好成绩（基于 Appwrite Cloud） |
-| **留言板** | 使用 GitHub 登录，每人限一条留言，可修改（基于 Giscus） |
+| **主页** | 社团 badge、社徽展示、快捷入口 |
+| **社史** | 时间线形式，配有图片；干部与老师数据通过 JSON 动态渲染；提供 Word 原稿下载 |
+| **小测试** | 分为简单、困难双题库，普通模式（抽 15 题、可回退）与无尽模式（全题库乱序、累计错 10 题结束） |
+| **排行榜** | 按「分数降序 → 用时升序」排名，每人每模式仅保留最好成绩 |
+| **留言板** | 使用 GitHub 登录，每人限一条留言，可修改 |
 | **相关链接** | 衍生平台、友情站点、其他ACGN群 |
-| **背景音乐** | 进入页面自动尝试播放，右上角悬浮开关，支持跨页续播 |
-| **访问统计** | 页脚展示本站总访问量（基于 Vercount 服务） |
-| **复古 UI** | 全站采用 **Zpix 像素字体**，复古羊皮纸亮色主题 |
-| **响应式** | 适配桌面端与移动端，手机端自动调整布局 |
+| **背景音乐** | 右上角悬浮开关，支持跨页续播 |
+| **访问统计** | 页脚展示本站总访问量 |
+| **复古 UI** | Zpix 像素字体，亮色主题 |
+| **响应式** | 适配桌面端与移动端，自动调整布局 |
 
 ---
 
@@ -50,12 +50,13 @@ Sakura/
 │   └── qna-hard.txt            # 困难题库
 ├── static/
 │   ├── another/
-│   │   ├── sakura-history.docx # 社史 Word 原稿
-│   │   └── sakura-history.pdf  # 社史 PDF 原稿
+│   │   └── sakura-history.docx # 社史 Word 原稿
 │   ├── data/
 │   │   ├── groups.json         # 社团分组数据
 │   │   ├── leaders.json        # 历届社长与干部数据
-│   │   └── teachers.json       # 历届指导老师数据
+│   │   ├── teachers.json       # 历届指导老师数据
+│   │   ├── playlist.json       # 播放器音乐数据
+│   │   └── UPDATE.md           # 更新日志
 │   ├── fonts/
 │   │   └── Zpix.woff2          # 像素字体文件
 │   ├── image/
@@ -69,6 +70,16 @@ Sakura/
 │   │   ├── fair-7.png
 │   │   ├── fair-8.png
 │   │   ├── fair-9.png
+│   │   ├── fair-2019-1.png
+│   │   ├── fair-2019-2.png
+│   │   ├── fair-2019-3.png
+│   │   ├── fair-2026-1.png
+│   │   ├── fair-2026-2.png
+│   │   ├── fair-2026-3.png
+│   │   ├── club-flag.png
+│   │   ├── personification-17-19.png
+│   │   ├── club-uniform-1.png
+│   │   ├── club-uniform-2.png
 │   │   ├── group-photo.png
 │   │   ├── intro-2014.png
 │   │   ├── intro-2016-1.png
@@ -90,6 +101,7 @@ Sakura/
 │   │   ├── 858902007.jpg
 │   │   ├── 983372305.jpg
 │   │   ├── 1021186735.jpg
+│   │   ├── update.png
 │   │   ├── github.jpg
 │   │   ├── hongax.png
 │   │   ├── kgri.jpg
@@ -100,9 +112,10 @@ Sakura/
 │   │   └── music.mp3           # 背景音乐
 │   ├── music-player.js         # 背景音乐播放器
 │   ├── sakura.css              # 全站公共样式
-│   ├── giscus-sakura.css        # Giscus 样式
+│   ├── giscus-sakura.css       # Giscus 样式
 │   └── appwrite-client.js      # Appwrite 客户端配置 (排行榜)
-├── index.html                  # 主页
+├── index.html                   # 主页
+├── sw.js                        # 缓存脚本
 ├── LICENSE
 └── README.md
 
@@ -132,7 +145,7 @@ Sakura/
 ##  使用技术
 
 - **静态页面**：HTML5 + CSS3 + 原生 JavaScript
-- **背景音乐**：HTML5 Audio API，配合 localStorage 实现跨页续播
+- **背景音乐**：网易云音乐外链播放
 - **排行榜**：Appwrite Cloud（GitHub OAuth + TablesDB）
 - **留言板**：Giscus (基于 GitHub Discussions)
 - **访问统计**：Vercount
